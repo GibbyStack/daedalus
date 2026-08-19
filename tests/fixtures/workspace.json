@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "user": "carlos",
+  "projects": [
+    {
+      "name": "solkos",
+      "path": "/Users/carlos/PythonProjects/Pruebas/daedalus/tests/fixtures/solkos"
+    }
+  ],
+  "defaults": {
+    "target": "google-adk"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "version": "0.1.0",
+  "name": "solkos",
+  "description": "Proyecto de agentes para gestión de enfriadores Imbera",
+  "apps": [
+    "task-flow",
+    "diag-flow",
+    "audit-flow"
+  ],
+  "environment": [],
+  "model_presets": [
+    {
+      "name": "fast",
+      "provider": "gemini",
+      "model": "gemini-1.5-flash",
+      "temperature": 0.2,
+      "max_output_tokens": 1024,
+      "top_p": null,
+      "top_k": null,
+      "stop_sequences": null,
+      "safety_settings": null
+    },
+    {
+      "name": "pro",
+      "provider": "gemini",
+      "model": "gemini-1.5-pro",
+      "temperature": 0.1,
+      "max_output_tokens": 2048,
+      "top_p": null,
+      "top_k": null,
+      "stop_sequences": null,
+      "safety_settings": null
+    }
+  ],
+  "tool_sets": [
+    {
+      "name": "cooler_mcp",
+      "source": "openapi",
+      "source_path": "./api-docs/imbera-backend.yaml",
+      "mode": "docker",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/coolers/resolve",
+          "operation_id": "getSerialsByCoolerRefs",
+          "selected": true
+        },
+        {
+          "method": "GET",
+          "path": "/v1/tasks/by-cooler",
+          "operation_id": "getTasksByCoolers",
+          "selected": true
+        }
+      ],
+      "docker_port": 8080,
+      "target_api_url": "$IMBERA_API_URL",
+      "source_agent": null,
+      "tool_description": null
+    },
+    {
+      "name": "iot_mcp",
+      "source": "openapi",
+      "source_path": "./api-docs/iot-control.yaml",
+      "mode": "docker",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/devices/reboot",
+          "operation_id": "rebootDevice",
+          "selected": true
+        }
+      ],
+      "docker_port": 8081,
+      "target_api_url": "$IOT_API_URL",
+      "source_agent": null,
+      "tool_description": null
+    },
+    {
+      "name": "iot_mcp_telemetry",
+      "source": "openapi",
+      "source_path": "./api-docs/iot-telemetry.yaml",
+      "mode": "docker",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/coolers/{id}/telemetry",
+          "operation_id": "getCoolerTelemetry",
+          "selected": true
+        }
+      ],
+      "docker_port": 8082,
+      "target_api_url": "$IOT_API_URL",
+      "source_agent": null,
+      "tool_description": null
+    },
+    {
+      "name": "run_telemetry_audit",
+      "source": "mcp",
+      "source_path": null,
+      "mode": "docker",
+      "endpoints": [],
+      "docker_port": null,
+      "target_api_url": null,
+      "source_agent": "telemetry_analyst",
+      "tool_description": "Ejecuta una auditoría técnica profunda de un equipo."
+    }
+  ],
+  "memories": [
+    {
+      "name": "manuales_tecnicos",
+      "type": "long_term",
+      "description": null,
+      "max_messages": null,
+      "vector_db": "pgvector",
+      "connection_url": "$PG_VECTOR_URI",
+      "table_name": "maintenance_docs"
+    }
+  ],
+  "guardrails": null,
+  "trace": {
+    "backend": "console",
+    "project_id": null,
+    "api_key": null,
+    "log_level": "INFO"
+  },
+  "context": {
+    "compress_enabled": true,
+    "max_context_tokens": 128000,
+    "summary_threshold_tokens": 80000,
+    "cache_enabled": false,
+    "cache_ttl_minutes": 60
+  },
+  "deploy": null
+}

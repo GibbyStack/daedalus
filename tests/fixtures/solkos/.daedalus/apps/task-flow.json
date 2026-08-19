@@ -1,0 +1,90 @@
+{
+  "name": "task-flow",
+  "description": "Flujo de consulta de tareas con router y especialista",
+  "target": "google-adk",
+  "state": {
+    "messages_enabled": true,
+    "fields": [
+      {
+        "name": "cooler_ref",
+        "type": "str",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      },
+      {
+        "name": "pending_tasks",
+        "type": "list",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      },
+      {
+        "name": "user_intent",
+        "type": "str",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "triage_router",
+      "role": "coordinator",
+      "model": "gemini-1.5-flash",
+      "model_preset": "fast",
+      "system_prompt": "Analiza el mensaje del usuario. Extrae referencias a equipos.",
+      "tools": [],
+      "memories": [],
+      "sub_agents": [],
+      "description": null
+    },
+    {
+      "name": "task_specialist",
+      "role": "worker",
+      "model": "gemini-1.5-pro",
+      "model_preset": "pro",
+      "system_prompt": "Toma el identificador del equipo. Usa herramientas para buscar tareas activas.",
+      "tools": [
+        "cooler_mcp"
+      ],
+      "memories": [],
+      "sub_agents": [],
+      "description": null
+    }
+  ],
+  "workflow": {
+    "entry_point": "triage_router",
+    "edges": [
+      {
+        "from": "triage_router",
+        "to": "task_specialist",
+        "type": "conditional",
+        "condition": {
+          "field": "cooler_ref",
+          "operator": "is_not_null",
+          "value": null
+        },
+        "description": null
+      }
+    ],
+    "interrupts": []
+  },
+  "session": {
+    "persistence": "in_memory",
+    "database_url": null,
+    "table_name": "agent_sessions",
+    "database_dialect": "postgresql",
+    "redis_url": null,
+    "firestore_project": null
+  },
+  "artifacts": null,
+  "callbacks": [],
+  "code_exec": null,
+  "planning": null,
+  "a2a_config": null,
+  "streaming_config": null,
+  "evaluation": null,
+  "grounding": null
+}

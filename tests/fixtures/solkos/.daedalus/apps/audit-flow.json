@@ -1,0 +1,73 @@
+{
+  "name": "audit-flow",
+  "description": "Auditoría de equipos mediante agentes especializados con Agent-as-a-Tool",
+  "target": "google-adk",
+  "state": {
+    "messages_enabled": true,
+    "fields": [
+      {
+        "name": "cooler_ref",
+        "type": "str",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      },
+      {
+        "name": "audit_report",
+        "type": "dict",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "telemetry_analyst",
+      "role": "worker",
+      "model": "gemini-1.5-pro",
+      "model_preset": "pro",
+      "system_prompt": "Eres experto en telemetría. Extrae lecturas y devuelve reporte JSON.",
+      "tools": [
+        "iot_mcp_telemetry"
+      ],
+      "memories": [],
+      "sub_agents": [],
+      "description": null
+    },
+    {
+      "name": "support_manager",
+      "role": "coordinator",
+      "model": "gemini-1.5-flash",
+      "model_preset": "fast",
+      "system_prompt": "Atiende al usuario y usa tu herramienta de auditoría.",
+      "tools": [],
+      "memories": [],
+      "sub_agents": [
+        "telemetry_analyst"
+      ],
+      "description": null
+    }
+  ],
+  "workflow": {
+    "entry_point": "support_manager",
+    "edges": [],
+    "interrupts": []
+  },
+  "session": {
+    "persistence": "in_memory",
+    "database_url": null,
+    "table_name": "agent_sessions",
+    "database_dialect": "postgresql",
+    "redis_url": null,
+    "firestore_project": null
+  },
+  "artifacts": null,
+  "callbacks": [],
+  "code_exec": null,
+  "planning": null,
+  "a2a_config": null,
+  "streaming_config": null,
+  "evaluation": null,
+  "grounding": null
+}

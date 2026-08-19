@@ -1,0 +1,44 @@
+[project]
+name = "daedalus"
+version = "0.1.0"
+description = "Agent-Infrastructure-as-Code (AaC) platform for designing, orchestrating and compiling complex AI architectures"
+readme = "README.md"
+authors = [
+    { name = "Carlos", email = "carlosorozco4565@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "click>=8.0",
+    "rich>=13.0",
+    "questionary>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+daedalus = "daedalus.cli.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

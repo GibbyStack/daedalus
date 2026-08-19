@@ -1,0 +1,91 @@
+{
+  "name": "diag-flow",
+  "description": "Asistencia técnica con RAG y aprobación humana (HITL)",
+  "target": "google-adk",
+  "state": {
+    "messages_enabled": true,
+    "fields": [
+      {
+        "name": "error_code",
+        "type": "str",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      },
+      {
+        "name": "proposed_action",
+        "type": "str",
+        "reducer": "overwrite",
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "diag_investigator",
+      "role": "worker",
+      "model": "gemini-1.5-pro",
+      "model_preset": "pro",
+      "system_prompt": "Busca el código de error en los manuales.",
+      "tools": [],
+      "memories": [
+        "manuales_tecnicos"
+      ],
+      "sub_agents": [],
+      "description": null
+    },
+    {
+      "name": "diag_operator",
+      "role": "worker",
+      "model": "gemini-1.5-flash",
+      "model_preset": "fast",
+      "system_prompt": "Si la acción propuesta es REBOOT, usa herramientas para reiniciar.",
+      "tools": [
+        "iot_mcp"
+      ],
+      "memories": [],
+      "sub_agents": [],
+      "description": null
+    }
+  ],
+  "workflow": {
+    "entry_point": "diag_investigator",
+    "edges": [
+      {
+        "from": "diag_investigator",
+        "to": "diag_operator",
+        "type": "conditional",
+        "condition": {
+          "field": "proposed_action",
+          "operator": "equals",
+          "value": "REBOOT"
+        },
+        "description": null
+      }
+    ],
+    "interrupts": [
+      {
+        "agent_name": "diag_operator",
+        "interrupt_type": "before_node",
+        "description": "Pausar antes de ejecutar reboot para aprobación manual"
+      }
+    ]
+  },
+  "session": {
+    "persistence": "postgresql",
+    "database_url": "$DATABASE_URL",
+    "table_name": "diag_sessions",
+    "database_dialect": "postgresql",
+    "redis_url": null,
+    "firestore_project": null
+  },
+  "artifacts": null,
+  "callbacks": [],
+  "code_exec": null,
+  "planning": null,
+  "a2a_config": null,
+  "streaming_config": null,
+  "evaluation": null,
+  "grounding": null
+}
