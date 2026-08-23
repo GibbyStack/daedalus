@@ -11,3 +11,9 @@ wheels/
 
 # Assistant workspace (transient)
 .opencode/
+
+# macOS
+.DS_Store
+
+# Workflow session state (transient)
+.workflow/
