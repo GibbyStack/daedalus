@@ -11,7 +11,7 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: plan
-    resource: docs/PLAN.md
+    resource: /concepts/references/cli-commands.md
     author: human:carlos
     last_modified: 2026-08-23
   - id: main
@@ -69,6 +69,6 @@ solo modifican JSON** de la jerarquía[^plan] — ver
 Ver [compilador ADK](/concepts/adk-compiler.md) y
 [mcp-compiler](/concepts/mcp-compiler.md).
 
-[^plan]: docs/PLAN.md — tabla de 28 comandos, detalles de Fase 2.
+[^plan]: /concepts/references/cli-commands.md — tabla de 28 comandos, detalles de Fase 2.
 [^main]: src/daedalus/cli/main.py — registro de grupos.
 [^commands]: src/daedalus/cli/commands/ — implementación por dominio.

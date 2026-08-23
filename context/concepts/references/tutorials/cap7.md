@@ -1,3 +1,24 @@
+---
+type: Playbook
+title: Capítulo 7 — Agent-as-a-Tool y Skills
+description: Guía paso a paso validada en runtime del capítulo 7 del tutorial Daedalus (proyecto finanzas).
+status: stable
+generated:
+  by: agent/pi
+  at: 2026-08-23T23:35:13Z
+verified:
+  - by: human:carlos
+    at: 2026-08-23T23:35:13Z
+sources:
+  - id: tutorial
+    resource: "docs/tutorials/cap7.md (original validado en runtime; conservado en historial git)"
+    author: human:carlos
+    last_modified: 2026-08-21
+  - id: adk
+    resource: src/daedalus/compiler/adk_generator.py
+    author: team:daedalus
+    last_modified: 2026-08-19
+---
 # Capítulo 7 — Agent-as-a-Tool y Skills
 
 ## Objetivo

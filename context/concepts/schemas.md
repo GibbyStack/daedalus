@@ -11,7 +11,7 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: plan
-    resource: docs/PLAN.md
+    resource: /concepts/references/dx-cookbook.md
     author: human:carlos
     last_modified: 2026-08-23
   - id: init
@@ -70,6 +70,6 @@ de la Fase 1[^plan][^tests].
   `ConditionOperator`, `SessionPersistence`) — el compilador los traduce a
   primitivas ADK[^init].
 
-[^plan]: docs/PLAN.md — Fase 1, 21+ schemas y tests.
+[^plan]: /concepts/references/dx-cookbook.md — Fase 1, 21+ schemas y tests.
 [^init]: src/daedalus/schema/__init__.py — exports públicos del paquete.
 [^tests]: tests/test_schema_*.py — suite unitaria por dominio.

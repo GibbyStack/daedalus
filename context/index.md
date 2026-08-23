@@ -11,6 +11,7 @@ desarrollo, el [compilador ADK](/concepts/adk-compiler.md).
 
 ## Specs
 
+- [Consolidar documentación en el bundle OKF y eliminar docs/](/specs/consolidate-docs.md)
 - [OKF onboarding — Daedalus](/specs/okf-onboarding-daedalus.md)
 
 ## Concepts
@@ -31,3 +32,7 @@ desarrollo, el [compilador ADK](/concepts/adk-compiler.md).
 ### Referencias
 
 - [Mapa de documentación de Daedalus](/concepts/references/docs-map.md)
+- [Referencia de comandos CLI](/concepts/references/cli-commands.md) *(migrado de docs/command.md)*
+- [Estado runtime del proyecto finanzas](/concepts/references/runtime-state.md) *(migrado de docs/context.md)*
+- [Guía DX y cookbook de patrones ADK](/concepts/references/dx-cookbook.md) *(migrado de docs/dx-guide.md + cookbook.md)*
+- [Tutoriales del proyecto finanzas](/concepts/references/tutorials/cap1.md) — capítulos 1–8 (Playbooks) + [plan de tutoriales](/concepts/references/tutorials/plan.md)

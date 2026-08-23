@@ -11,7 +11,7 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: roadmap
-    resource: docs/ROADMAP.md
+    resource: /concepts/references/docs-map.md
     author: human:carlos
     last_modified: 2026-08-23
   - id: parser
@@ -77,7 +77,7 @@ build/<app>/                docker-compose.mcp.yaml
 Cubierto por `tests/test_compiler_parser.py`, `test_compiler_mcp.py`,
 `test_compiler_docker.py`.
 
-[^roadmap]: docs/ROADMAP.md — Fase 3 detallada (3.1–3.5).
+[^roadmap]: /concepts/references/docs-map.md — Fase 3 detallada (3.1–3.5).
 [^parser]: src/daedalus/compiler/openapi_parser.py — parser.
 [^mcp]: src/daedalus/compiler/mcp_generator.py — generador FastMCP.
 [^docker]: src/daedalus/compiler/docker_generator.py — generador Docker.
