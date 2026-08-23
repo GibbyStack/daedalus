@@ -1,9 +1,30 @@
+---
+type: Reference
+title: Estado runtime del proyecto finanzas (cap1-8)
+description: "Contexto para retomar el desarrollo — proyecto demo finanzas (workspace y 5 apps), stack técnico, features del compilador ADK validadas en runtime y gotchas."
+status: stable
+generated:
+  by: agent/pi
+  at: 2026-08-23T23:35:13Z
+verified:
+  - by: human:carlos
+    at: 2026-08-23T23:35:13Z
+sources:
+  - id: ctx
+    resource: "docs/context.md (original conservado en historial git)"
+    author: human:carlos
+    last_modified: 2026-08-21
+  - id: adk
+    resource: src/daedalus/compiler/adk_generator.py
+    author: team:daedalus
+    last_modified: 2026-08-19
+---
 # Contexto para retomar — Daedalus
 
 ## Estado del proyecto
 
 **Capítulo actual:** 8 — completado (sesiones + contexto, demos validadas en runtime)  
-**Siguiente:** Capítulo 9 — Memoria y RAG [docs/tutorials/plan.md](tutorials/plan.md)  
+**Siguiente:** Capítulo 9 — Memoria y RAG [plan de tutoriales](/concepts/references/tutorials/plan.md)  
 **PR:** (pendiente de crear)
 
 ## Proyecto `finanzas` (workspace)
@@ -162,7 +183,7 @@ daedalus -p finanzas status
 - Demo 2a (AgentTool) en `finanzas-agenttool`: `main` + `report_generator` vía `agents attach main --agent-tools report_generator`. Sin MCP, sin workflow (`root_agent = main`). **Validada en runtime.**
 - Demo 2b (transferencia) en `finanzas-subagent`: `main` + `budget_advisor` vía `--sub-agents`. Sin MCP, sin workflow. **Validada en runtime.**
 - `report_generator`/`budget_advisor` desvinculados y eliminados de `finanzas-assistant` (quedó 3 agentes + 2 skills).
-- Ver docs/tutorials/cap7.md para comandos exactos.
+- Ver /concepts/references/tutorials/cap7.md para comandos exactos.
 
 **Compilador implementado y validado:**
 1. `SkillToolset` por agente con `load_skill_from_dir(SKILLS_DIR / "<skill>")` en `tools=[...]` + copy de dirs en build
@@ -176,7 +197,7 @@ daedalus -p finanzas status
 
 ## Capítulo 8 — estado
 
-**Persistencia de Sesiones y Contexto** — modifica `finanzas-assistant` (ver docs/tutorials/cap8.md):
+**Persistencia de Sesiones y Contexto** — modifica `finanzas-assistant` (ver /concepts/references/tutorials/cap8.md):
 - Backends de sesión: `in_memory` → `memory://`, `sqlite` → `sqlite:///data/sessions.db` (+volumen `./data:/app/data` en compose), `postgresql`/`cloud_sql` → URL con `$VAR` resuelta vía `os.environ` en server.py
 - **postgres/cloud_sql**: el `requirements.txt` generado inyecta `sqlalchemy>=2,<3` + `psycopg[binary]>=3` (sqlalchemy es extra `db` de ADK, NO core); el `server.py` normaliza la URL a `postgresql+psycopg://` en runtime (SQLAlchemy async exige driver); `validate` exige `database_url`; el postgres del host se alcanza con `host.docker.internal`, no `localhost`
 - `redis`/`firestore`: **sin backend en ADK 2.6.2** (DatabaseSessionService es SQLAlchemy) — `validate` advierte y el build omite `session_service_uri`

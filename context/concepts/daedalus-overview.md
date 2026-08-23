@@ -11,11 +11,11 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: start
-    resource: docs/start.md
+    resource: /concepts/references/runtime-state.md
     author: human:carlos
-    last_modified: 2026-08-21
+    last_modified: 2026-08-23
   - id: plan
-    resource: docs/PLAN.md
+    resource: /concepts/references/dx-cookbook.md
     author: human:carlos
     last_modified: 2026-08-23
   - id: pyproject
@@ -79,6 +79,6 @@ Paquete: `daedalus` (PyPI futuro `daedalus-cli`); entry point
 - Enriquecimiento con IA (prompts/tool descriptions auto-generados — LiteLLM)
 - CI/CD GitHub Actions, publicación PyPI, docs MkDocs
 
-[^start]: docs/start.md — definición del proyecto y sus 5 fases.
-[^plan]: docs/PLAN.md — jerarquía, plan de fases, escenarios.
+[^start]: /concepts/references/runtime-state.md — definición del proyecto y sus 5 fases.
+[^plan]: /concepts/references/dx-cookbook.md — jerarquía, plan de fases, escenarios.
 [^pyproject]: pyproject.toml — metadata, deps, scripts.

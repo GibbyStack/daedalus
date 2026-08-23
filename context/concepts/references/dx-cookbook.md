@@ -1,3 +1,49 @@
+---
+type: Reference
+title: Guía DX y cookbook de patrones ADK
+description: Índice de los 12 capítulos DX (apps, patrón y features por capítulo) y patrones de arquitectura multi-agente con Google ADK.
+status: stable
+generated:
+  by: agent/pi
+  at: 2026-08-23T23:35:13Z
+verified:
+  - by: human:carlos
+    at: 2026-08-23T23:35:13Z
+sources:
+  - id: dx
+    resource: "docs/dx-guide.md + docs/cookbook.md (originales en historial git)"
+    author: human:carlos
+    last_modified: 2026-08-21
+  - id: adk
+    resource: src/daedalus/compiler/adk_generator.py
+    author: team:daedalus
+    last_modified: 2026-08-19
+---
+# DevX Guide — Tutorial progresivo
+
+12 capítulos que evolucionan múltiples apps en el proyecto `finanzas`, cubriendo todos los patrones de arquitectura y variantes de configuración del [cookbook](/concepts/references/dx-cookbook.md).
+
+Plan detallado con todos los comandos en [plan de tutoriales](/concepts/references/tutorials/plan.md).
+
+---
+
+## Capítulos
+
+| Cap | Apps | Patrón principal | Features nuevas |
+|-----|------|-----------------|----------------|
+| 1 | — | — | Workspace, proyecto, modelo, tools MCP |
+| 2 | `finanzas-assistant` | Single Agent | App, agente worker, MCP attach |
+| 3 | `finanzas-assistant` | Router + Delegator | State, coordinator, conditional edges |
+| 4 | `finanzas-chain` | Chain / Pipeline | Pipeline secuencial A→B→C |
+| 5 | `finanzas-scatter` | Scatter-Gather | Fan-out paralelo, state list+append |
+| 6 | `finanzas-supervisor` | Stateful Loop | Loop iterativo, 4 planning strategies |
+| 7 | `finanzas-assistant` | Agent-as-a-Tool | Skills, sub-agentes, agents edit |
+| 8 | `finanzas-assistant` | — | 6 session backends, context compress/cache |
+| 9 | Todas | — | 3 memory types × 4 Vector DBs |
+| 10 | `finanzas-assistant` | — | 7 callbacks, guardrails, HITL interrupts |
+| 11 | `finanzas-assistant` | — | Streaming, grounding, code exec, eval, trace, artifacts |
+| 12 | `finanzas-assistant` + `finanzas-consumer` | A2A Network | A2A expose/consume, deploy targets, CRUD cleanup |
+
 # Google ADK Cookbook: Arquitecturas y Capacidades Multi-Agente
 
 Este repositorio es una colección exhaustiva de patrones de diseño, arquitecturas multi-agente y capacidades avanzadas implementadas con Google Agent Development Kit (ADK) 2.x, LiteLLM (para soporte de DeepSeek/OpenAI/etc.) y FastAPI.

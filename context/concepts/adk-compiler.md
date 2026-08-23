@@ -11,15 +11,15 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: ctx
-    resource: docs/context.md
+    resource: /concepts/references/runtime-state.md
     author: human:carlos
-    last_modified: 2026-08-21
+    last_modified: 2026-08-23
   - id: adk
     resource: src/daedalus/compiler/adk_generator.py
     author: team:daedalus
     last_modified: 2026-08-19
   - id: roadmap
-    resource: docs/ROADMAP.md
+    resource: /concepts/references/docs-map.md
     author: human:carlos
     last_modified: 2026-08-23
 ---
@@ -96,8 +96,8 @@ de ADK 2.6.2)[^roadmap].
 - `context reset` no implementado (se limpia con flags o editando JSON).
 - Escenarios 9–13 de PLAN.md sin diseñar (fase 5).
 
-[^ctx]: docs/context.md — notas de implementación cap1-8 con gotchas runtime.
+[^ctx]: /concepts/references/runtime-state.md — notas de implementación cap1-8 con gotchas runtime.
 [^adk]: src/daedalus/compiler/adk_generator.py — implementación verificada
 (2026-08-23): `single_turn_agents`, `Event(route=`, `_adk_activated_skill_*`,
 `EventsCompactionConfig`/`ContextCacheConfig`, `_normalize_postgres_url`.
-[^roadmap]: docs/ROADMAP.md — Fase 4 pendientes.
+[^roadmap]: /concepts/references/docs-map.md — Fase 4 pendientes.

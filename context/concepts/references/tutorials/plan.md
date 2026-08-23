@@ -1,8 +1,25 @@
+---
+type: Reference
+title: Plan de tutoriales — 12 capítulos
+description: Plan detallado con todos los comandos de los 12 capítulos del tutorial DX del proyecto finanzas.
+status: stable
+generated:
+  by: agent/pi
+  at: 2026-08-23T23:35:13Z
+verified:
+  - by: human:carlos
+    at: 2026-08-23T23:35:13Z
+sources:
+  - id: plan
+    resource: "docs/tutorials/plan.md (original conservado en historial git)"
+    author: human:carlos
+    last_modified: 2026-08-21
+---
 # Plan de tutoriales — 12 capítulos
 
 Cada capítulo sigue el ciclo: **comandos CLI → validate → build → run → corregir compilador si falla**.
 
-El objetivo es cubrir **todas** las capacidades del [cookbook](../cookbook.md), creando múltiples apps en el proyecto `finanzas`, una por cada patrón de arquitectura, y demostrando cada variante de configuración.
+El objetivo es cubrir **todas** las capacidades del [cookbook](/concepts/references/dx-cookbook.md), creando múltiples apps en el proyecto `finanzas`, una por cada patrón de arquitectura, y demostrando cada variante de configuración.
 
 ---
 

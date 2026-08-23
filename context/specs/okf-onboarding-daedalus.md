@@ -30,6 +30,10 @@ sources:
 
 # Spec: Bundle OKF de onboarding — Daedalus
 
+> Nota (2026-08-23): las fuentes `docs/*` de este spec fueron consolidadas en los
+> [references del bundle](/concepts/references/docs-map.md) y la carpeta `docs/`
+> eliminada — ver [consolidate-docs](/specs/consolidate-docs.md).
+
 ## Objetivo
 
 Documentar el conocimiento esencial del proyecto **Daedalus**

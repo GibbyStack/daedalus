@@ -11,13 +11,13 @@ verified:
     at: 2026-08-23T23:31:19Z
 sources:
   - id: plan
-    resource: docs/PLAN.md
+    resource: /concepts/references/runtime-state.md
     author: human:carlos
     last_modified: 2026-08-23
   - id: ctx
-    resource: docs/context.md
+    resource: /concepts/references/runtime-state.md
     author: human:carlos
-    last_modified: 2026-08-21
+    last_modified: 2026-08-23
   - id: schema
     resource: src/daedalus/schema
     author: team:daedalus
@@ -54,6 +54,6 @@ La jerarquía usuario → proyecto → app es el eje de Daedalus[^plan]:
 
 Ver también [schemas](/concepts/schemas.md) y el [mapa de docs](/concepts/references/docs-map.md).
 
-[^plan]: docs/PLAN.md — jerarquía y responsabilidades de modelos.
-[^ctx]: docs/context.md — notas de implementación (context por app, presets).
+[^plan]: /concepts/references/runtime-state.md — jerarquía y responsabilidades de modelos.
+[^ctx]: /concepts/references/runtime-state.md — notas de implementación (context por app, presets).
 [^schema]: src/daedalus/schema — definiciones Pydantic.

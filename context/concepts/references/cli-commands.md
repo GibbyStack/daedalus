@@ -1,3 +1,24 @@
+---
+type: Reference
+title: Referencia de comandos CLI de Daedalus
+description: Sintaxis daedalus [-p <proyecto>] [-a <app>], jerarquía de flags y ejemplos por grupo de comandos.
+status: stable
+generated:
+  by: agent/pi
+  at: 2026-08-23T23:35:13Z
+verified:
+  - by: human:carlos
+    at: 2026-08-23T23:35:13Z
+sources:
+  - id: cli
+    resource: src/daedalus/cli
+    author: team:daedalus
+    last_modified: 2026-08-19
+  - id: original
+    resource: "docs/command.md (original conservado en historial git)"
+    author: human:carlos
+    last_modified: 2026-08-21
+---
 # Daedalus CLI - Referencia de Comandos
 
 Sintaxis general:
